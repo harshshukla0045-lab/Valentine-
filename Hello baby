@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }.card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  max-width: 350px;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  color: #e63946;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #444;
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+button {
+  padding: 12px 22px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 8px;
+  transition: all 0.3s ease;
+}
+
+.yes {
+  background: #e63946;
+  color: white;
+}
+
+.yes:hover {
+  background: #ff4d6d;
+  transform: scale(1.1);
+}
+
+.no {
+  background: #ccc;
+  color: #333;
+  position: absolute;
+}
+
+.hearts span {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  bottom: -20px;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+  </style>
+</head>
+<body>  <div class="card">
+    <h1>Hello cutie patotie ❤️</h1>
+    <p>Will you be my Valentine for my whole life? 💍💖</p>
+    <button class="yes" onclick="yesClicked()">Yes 💕</button>
+    <button class="no" onclick="showPopup()">No 🙈</button>
+  </div>  <div class="hearts" id="hearts"></div>  <div id="popup" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:25px 30px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.3); text-align:center; z-index:999;">
+    <h2 style="color:#e63946;">Nice try 😏❤️</h2>
+    <p style="color:#444;">No is disabled permanently.<br>Only Yes is allowed 💕</p>
+    <button class="yes" onclick="closePopup()">Okay 🥰</button>
+  </div>  <script>
+    function yesClicked() {
+      () {
+      document.body.innerHTML = `
+        <div style="text-align:center; color:white;">
+          <h1 style="font-size:48px;">YAY!!! 🎉❤️</h1>
+          <p style="font-size:22px;">You just made me the happiest person alive 💖</p>
+          <p style="font-size:18px;">Happy Valentine’s Day, my love 🌹</p>
+        </div>
+      `;
+      createHearts();
+    }
+
+    function moveNo(btn) {
+      const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+    }
+
+    function showPopup() {
+      document.getElementById('popup').style.display = 'block';
+    }
+
+    function closePopup() {
+      document.getElementById('popup').style.display = 'none';
+    }
+
+    function playMusic() {
+      const music = document.getElementById('bgMusic');
+      music.play().catch(() => {});
+    }
+
+    function createHearts() {
+      const hearts = document.getElementById('hearts');
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement('span');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        hearts.appendChild(heart);
+      }
+    }
+  </script></body>
+</html>
